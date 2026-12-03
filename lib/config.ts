@@ -16,9 +16,10 @@ export const REFRESH_SECONDS = 300;
 
 export const TIMEZONE = "Europe/Madrid";
 
-export const VENUES: Record<string, string> = {
-  "MUB Sports": "MUB Sports Sagrat Cor Sarrià",
-  "UB Sports": "UB Sports",
+// Venue names as written in the Sheet → full name + Google Maps link.
+export const VENUES: Record<string, { name: string; map: string }> = {
+  "MUB Sports": { name: "MUB Sports Sagrat Cor Sarrià", map: "https://maps.app.goo.gl/u6KsjkLH8VNGGdE78" },
+  "UB Sports": { name: "UB Sports", map: "https://maps.app.goo.gl/EXJRezAfH6mVfhWY9" },
 };
 
 // Crest file + short code per team name, as written in the Sheet.

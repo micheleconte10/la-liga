@@ -48,7 +48,40 @@ export function Crest({ team, size = 36 }: { team: string; size?: number }) {
 
 /* ---------- Matches ---------- */
 
-const venueName = (v: string) => VENUES[v] ?? v;
+export function Venue({ v }: { v: string }) {
+  const venue = VENUES[v];
+  if (!venue) return <>{v}</>;
+  return (
+    <a className="venue-link" href={venue.map} target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" strokeWidth="2.4"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>
+      {venue.name}
+      <span className="sr-only"> (opens Google Maps)</span>
+    </a>
+  );
+}
+
+/* ---------- Section strip (footer) ---------- */
+
+export function SectionStrip() {
+  return (
+    <section className="strip" aria-label="The five sections">
+      <div className="wrap strip-inner">
+        <div className="strip-label">THE SECTIONS</div>
+        <ul className="strip-list">
+          {Object.entries(TEAM_META).map(([name, t]) => (
+            // Becomes a <Link> to /teams/[slug] once team pages exist.
+            <li key={name} className="strip-team">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={t.crest} alt={`${t.display} crest`} width={72} height={72} className="crest" />
+              <span className="strip-code">{t.code}</span>
+              <span className="strip-name">{t.display}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 export function MatchRow({ m, data }: { m: Match; data: LeagueData }) {
   const done = isResult(m);
@@ -60,7 +93,7 @@ export function MatchRow({ m, data }: { m: Match; data: LeagueData }) {
       <div className="match-meta">
         <span className="stage">{m.stage === "League" ? `Round ${m.round ?? ""}` : m.stage}</span>
         <span>{formatDate(m, "short")}{m.kickoff && ` · ${m.kickoff}`}</span>
-        {m.venue && <span className="muted">{venueName(m.venue)}</span>}
+        {m.venue && <span className="muted"><Venue v={m.venue} /></span>}
       </div>
       <div className="match-body">
         <div className={`side home ${aWin ? "lost" : ""}`}>
@@ -118,7 +151,7 @@ export function NextMatchCard({ m }: { m: Match | undefined }) {
       <div className="next-info">
         {formatDate(m)} · {m.kickoff}{m.end && `–${m.end}`}
         <br />
-        {venueName(m.venue)}
+        <Venue v={m.venue} />
         {m.referee && <><br /><span className="muted">Referees: {teamDisplay(m.referee)}</span></>}
       </div>
     </div>
