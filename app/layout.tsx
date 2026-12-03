@@ -5,7 +5,7 @@ import "@fontsource/big-shoulders/latin-900.css";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/inter/latin-800.css";
-import { Lockup, Mark, SectionStrip } from "@/components/ui";
+import { Lockup, Mark } from "@/components/ui";
 import "./globals.css";
 
 
@@ -30,7 +30,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         <main>{children}</main>
-        <SectionStrip />
         <footer className="site-footer">
           <div className="wrap footer-inner">
             <Mark size={42} />

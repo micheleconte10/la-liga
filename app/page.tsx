@@ -1,5 +1,5 @@
 import { getLeague, isResult } from "@/lib/data";
-import { MatchRow, NextMatchCard, SectionHead, StandingsTable } from "@/components/ui";
+import { MatchRow, NextMatchCard, SectionHead, SectionStrip, StandingsTable } from "@/components/ui";
 import { REFRESH_SECONDS } from "@/lib/config";
 
 export const revalidate = 300;
@@ -66,8 +66,10 @@ export default async function Home() {
         </div>
       </section>
 
+      <SectionStrip />
+
       <section className="wrap rules">
-        <h2 className="display">RULES OF ENGAGEMENT</h2>
+        <h2 className="display">RULES OF LA LIGA</h2>
         <div className="rule-grid">
           <div className="rule"><div className="display red big">25′ × 2</div><p>Two 25-minute halves. Be on time: everyone is off the pitch at the end of the slot, no exceptions.</p></div>
           <div className="rule"><div className="display red big">8 v 8</div><p>Or 7 v 7 if both captains agree.</p></div>
