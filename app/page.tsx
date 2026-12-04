@@ -1,6 +1,7 @@
 import { getLeague, isResult } from "@/lib/data";
 import { MatchRow, NextMatchCard, SectionHead, SectionStrip, StandingsTable } from "@/components/ui";
 import { REFRESH_SECONDS } from "@/lib/config";
+import { PlayoffBracket } from "@/components/bracket";
 
 export const revalidate = 300;
 
@@ -65,6 +66,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <PlayoffBracket data={data} />
 
       <SectionStrip />
 
