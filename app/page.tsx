@@ -1,5 +1,5 @@
-import { getLeague, isResult } from "@/lib/data";
-import { MatchRow, NextMatchCard, SectionHead, SectionStrip, StandingsTable } from "@/components/ui";
+import { getLeague, isResult, teamDisplay } from "@/lib/data";
+import { Crest, MatchRow, NextMatchCard, SectionHead, SectionStrip, StandingsTable } from "@/components/ui";
 import { REFRESH_SECONDS } from "@/lib/config";
 import { PlayoffBracket } from "@/components/bracket";
 
@@ -59,7 +59,12 @@ export default async function Home() {
             ) : (
               <ol className="mini-scorers">
                 {top.map((s, i) => (
-                  <li key={s.name}><span className="pos">{i + 1}</span><span className="nm">{s.name}</span><span className="g">{s.goals}</span></li>
+                  <li key={s.name}>
+                    <span className="pos">{i + 1}</span>
+                    <Crest team={s.team} size={32} />
+                    <span className="nm">{s.name}<span className="tm">{teamDisplay(s.team)}</span></span>
+                    <span className="g">{s.goals}</span>
+                  </li>
                 ))}
               </ol>
             )}

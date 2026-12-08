@@ -118,9 +118,10 @@ img { display: block; }
 
 /* mini scorers */
 .mini-scorers { list-style: none; margin: 0; padding: 0; }
-.mini-scorers li { display: flex; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); font-weight: 600; }
+.mini-scorers li { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); font-weight: 600; }
 .mini-scorers .pos { color: var(--red); font-weight: 800; width: 18px; }
-.mini-scorers .nm { flex: 1; }
+.mini-scorers .nm { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.mini-scorers .tm { font-size: 12px; font-weight: 600; color: var(--muted); }
 .mini-scorers .g { font-family: var(--display); font-weight: 900; font-size: 26px; }
 
 /* rules */
